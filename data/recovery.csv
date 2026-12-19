@@ -1,0 +1,54 @@
+country,code,visitor_type,source,arrivals_2019,latest_year,arrivals_latest,latest_pct_of_2019
+Saudi Arabia,SAU,overnight,demand,17525636,2025,29254787,166.9
+Morocco,MAR,overnight,demand,12932734,2025,19792604,153.0
+Egypt,EGY,overnight,demand,12875682,2025,18902101,146.8
+Malta,MLT,overnight,demand,2753239,2025,4022310,146.1
+Colombia,COL,all,demand,4130762,2025,5993285,145.1
+Japan,JPN,all,demand,31882049,2025,42683301,133.9
+Chile,CHL,overnight,demand,4517962,2025,6005883,132.9
+Brazil,BRA,overnight,demand,6353141,2025,8400000,132.2
+Serbia,SRB,overnight,supply,1846551,2024,2384735,129.1
+Norway,NOR,overnight,supply,5879307,2025,7501402,127.6
+Portugal,PRT,overnight,demand,24627456,2025,29925800,121.5
+Türkiye,TUR,overnight,demand,51191882,2025,62034424,121.2
+Luxembourg,LUX,overnight,supply,1186374,2025,1413750,119.2
+Slovenia,SVN,overnight,supply,4701878,2025,5471217,116.4
+Spain,ESP,overnight,demand,83509153,2025,96803894,115.9
+Sweden,SWE,overnight,supply,7615781,2024,8684886,114.0
+Iceland,ISL,overnight,demand,2013190,2025,2271300,112.8
+Greece,GRC,overnight,supply,25038500,2025,28175239,112.5
+Netherlands,NLD,overnight,supply,20129000,2025,22324000,110.9
+Denmark,DNK,overnight,demand,13722962,2024,14999739,109.3
+Switzerland,CHE,overnight,supply,11817617,2025,12840186,108.7
+Korea,KOR,all,demand,17502756,2025,18936562,108.2
+Austria,AUT,overnight,supply,31883731,2025,33500664,105.1
+Finland,FIN,overnight,supply,3290238,2025,3383454,102.8
+South Africa,ZAF,overnight,demand,10228000,2025,10498506,102.6
+France,FRA,overnight,supply,53520989,2024,54591535,102.0
+Croatia,HRV,overnight,supply,17353488,2025,17614016,101.5
+Poland,POL,overnight,demand,21158000,2025,21414000,101.2
+Belgium,BEL,overnight,supply,6800455,2025,6830100,100.4
+Mexico,MEX,overnight,demand,45024453,2024,45038754,100.0
+Czechia,CZE,overnight,demand,14651087,2024,14355060,98.0
+Montenegro,MNE,overnight,supply,2509625,2024,2446563,97.5
+Italy,ITA,overnight,demand,64512919,2025,61335543,95.1
+Australia,AUS,all,demand,9465900,2025,8937390,94.4
+Germany,DEU,overnight,supply,39441607,2025,37134349,94.2
+Costa Rica,CRI,overnight,demand,3139008,2025,2943991,93.8
+Bulgaria,BGR,overnight,supply,4067350,2024,3770036,92.7
+New Zealand,NZL,overnight,demand,3702188,2025,3369175,91.0
+Romania,ROU,overnight,supply,2683748,2024,2412810,89.9
+Canada,CAN,overnight,demand,22145406,2025,19787700,89.4
+Thailand,THA,overnight,demand,39916251,2024,35545714,89.1
+Slovak Republic,SVK,overnight,demand,5630332,2024,4988845,88.6
+Indonesia,IDN,overnight,demand,15454956,2024,13603000,88.0
+United Kingdom,GBR,overnight,demand,39418000,2025,34695000,88.0
+United States,USA,overnight,demand,79441595,2025,68287793,86.0
+Latvia,LVA,overnight,supply,1945919,2025,1671844,85.9
+Hungary,HUN,overnight,demand,15948919,2025,13593134,85.2
+Lithuania,LTU,overnight,demand,2874900,2025,2447500,85.1
+Estonia,EST,overnight,demand,3336301,2025,2802143,84.0
+Argentina,ARG,overnight,demand,7399049,2025,5680796,76.8
+Peru,PER,overnight,demand,4371787,2024,3256693,74.5
+Ireland,IRL,overnight,demand,9353000,2024,6591600,70.5
+Israel,ISR,overnight,demand,4551600,2025,1318100,29.0

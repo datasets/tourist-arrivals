@@ -1,0 +1,273 @@
+{
+  "name": "tourist-arrivals",
+  "title": "International Tourist Arrivals by Country, 2008-2025",
+  "description": "How many international visitors 56 countries receive each year, overnight and same-day, from 2008 to 2025, and how arrivals compare with 2019, before Covid. Most countries have more than recovered: Saudi Arabia (+67%), Morocco (+53%), Egypt and Japan drew far more visitors in 2025 than in 2019. The United States had 68 million overnight visitors in 2025, 14% fewer than in 2019 and fewer than in 2024. From the OECD.",
+  "status": "structured",
+  "version": "2026.12.0",
+  "keywords": [
+    "tourism",
+    "tourist arrivals",
+    "international visitors",
+    "travel",
+    "Covid recovery",
+    "OECD",
+    "inbound tourism",
+    "United States tourism",
+    "Japan tourism"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "OECD data, Creative Commons Attribution 4.0 (OECD terms and conditions). Credit: OECD, Inbound tourism (OECD Tourism Statistics).",
+      "path": "https://www.oecd.org/en/about/terms-conditions.html"
+    }
+  ],
+  "sources": [
+    {
+      "title": "OECD, Inbound tourism (DF_INBOUND, OECD Tourism Statistics), arrivals",
+      "path": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_TOURISM_INTER%40DF_INBOUND&df[ag]=OECD.CFE.TOU",
+      "version": "retrieved 2026-12-19 from https://sdmx.oecd.org/public/rest/data/OECD.CFE.TOU,DSD_TOURISM_INTER@DF_INBOUND,1.1/all?format=csvfilewithlabels; archive/oecd-inbound-arrivals.csv sha256 19b18a9bb3120b93077006c64a81f4c1e693e77bec5089ac6da5d4315fc2cdad"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-19"
+  },
+  "resources": [
+    {
+      "name": "recovery",
+      "path": "data/recovery.csv",
+      "title": "International arrivals in the latest year (2024 or 2025) compared with 2019, by country",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "code"
+        ],
+        "fields": [
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country."
+          },
+          {
+            "name": "code",
+            "type": "string",
+            "description": "ISO 3166-1 alpha-3 code."
+          },
+          {
+            "name": "visitor_type",
+            "type": "string",
+            "description": "Series used: overnight visitors (tourists) where available, otherwise all visitors.",
+            "constraints": {
+              "enum": [
+                "overnight",
+                "all"
+              ]
+            }
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "Survey used: demand (border and visitor surveys) where available, otherwise supply (accommodation surveys).",
+            "constraints": {
+              "enum": [
+                "demand",
+                "supply"
+              ]
+            }
+          },
+          {
+            "name": "arrivals_2019",
+            "type": "integer",
+            "description": "International arrivals in 2019."
+          },
+          {
+            "name": "latest_year",
+            "type": "year",
+            "description": "Latest year with a figure (2024 or 2025)."
+          },
+          {
+            "name": "arrivals_latest",
+            "type": "integer",
+            "description": "International arrivals in the latest year."
+          },
+          {
+            "name": "latest_pct_of_2019",
+            "type": "number",
+            "description": "Latest arrivals as a percentage of 2019 (100 = back to 2019)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "arrivals",
+      "path": "data/arrivals.csv",
+      "title": "International arrivals, one row per country, year, visitor type and survey source",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "code",
+          "year",
+          "visitor_type",
+          "source"
+        ],
+        "fields": [
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country (or Belgian region)."
+          },
+          {
+            "name": "code",
+            "type": "string",
+            "description": "ISO 3166-1 alpha-3 code; BE1-BE3 are the Brussels, Flemish and Walloon regions."
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year."
+          },
+          {
+            "name": "visitor_type",
+            "type": "string",
+            "description": "overnight (tourists), same-day (excursionists) or all visitors.",
+            "constraints": {
+              "enum": [
+                "overnight",
+                "same-day",
+                "all"
+              ]
+            }
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "demand: tourism demand surveys (border counts and visitor surveys); supply: tourism supply surveys (arrivals at accommodation establishments, which count a visitor once per establishment).",
+            "constraints": {
+              "enum": [
+                "demand",
+                "supply"
+              ]
+            }
+          },
+          {
+            "name": "arrivals",
+            "type": "integer",
+            "description": "International arrivals (persons)."
+          },
+          {
+            "name": "flags",
+            "type": "string",
+            "description": "OECD observation flags: break in series, estimated or provisional; blank for normal values."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "recovery",
+      "title": "Most countries now draw more foreign visitors than before Covid; the US had 14% fewer in 2025",
+      "description": "International arrivals in 2025 (or 2024 where that is the latest) as a percentage of 2019, by country; 100 = back to the 2019 level.",
+      "resources": [
+        "recovery"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 880,
+        "transform": [
+          {
+            "calculate": "toNumber(datum.latest_pct_of_2019)",
+            "as": "pct"
+          },
+          {
+            "calculate": "datum.code == 'USA' ? 'United States' : 'Other'",
+            "as": "hl"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "bar"
+            },
+            "encoding": {
+              "y": {
+                "field": "country",
+                "type": "nominal",
+                "sort": "-x",
+                "axis": {
+                  "title": null,
+                  "labelFontSize": 10
+                }
+              },
+              "x": {
+                "field": "pct",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Arrivals in the latest year as % of 2019"
+                }
+              },
+              "color": {
+                "field": "hl",
+                "type": "nominal",
+                "scale": {
+                  "domain": [
+                    "United States",
+                    "Other"
+                  ],
+                  "range": [
+                    "#b91c1c",
+                    "#94a3b8"
+                  ]
+                },
+                "legend": null
+              },
+              "tooltip": [
+                {
+                  "field": "country",
+                  "type": "nominal",
+                  "title": "Country"
+                },
+                {
+                  "field": "pct",
+                  "type": "quantitative",
+                  "format": ".0f",
+                  "title": "% of 2019"
+                },
+                {
+                  "field": "latest_year",
+                  "type": "nominal",
+                  "title": "Year"
+                },
+                {
+                  "field": "arrivals_latest",
+                  "type": "quantitative",
+                  "format": ",",
+                  "title": "Arrivals"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "rule",
+              "strokeDash": [
+                4,
+                4
+              ],
+              "color": "#333"
+            },
+            "encoding": {
+              "x": {
+                "datum": 100
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
