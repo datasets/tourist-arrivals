@@ -3,7 +3,7 @@ Foreign visitors have come back to most of the world, but not to the United Stat
 ## What stands out
 
 - **The biggest gains were outside Europe and North America**: Saudi Arabia (167% of its 2019 level), Morocco (153%), Egypt (147%), Malta (146%), Colombia (145%) and Japan (134%).
-- **Spain is the most visited country in the data**, with 97 million overnight visitors in 2025, 16% more than in 2019; Türkiye had 62 million (+21%).
+- **Spain had 97 million overnight visitors in 2025**, 16% more than in 2019; Türkiye had 62 million (+21%).
 - **The US, the UK and Canada are still below 2019**: 86%, 88% and 89% of their 2019 numbers in 2025.
 - **Israel had 29% of its 2019 visitors** in 2025, the lowest in the table.
 
