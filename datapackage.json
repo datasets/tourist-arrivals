@@ -1,7 +1,7 @@
 {
   "name": "tourist-arrivals",
   "title": "International Tourist Arrivals by Country, 2008-2025",
-  "description": "How many international visitors 53 countries (and Belgium's three regions) receive each year, overnight and same-day, from 2008 to 2025, and how arrivals compare with 2019, before Covid. Just over half the countries now draw more visitors than in 2019: Saudi Arabia (+67%), Morocco (+53%), Egypt and Japan drew far more visitors in 2025 than in 2019. The United States had 68 million overnight visitors in 2025, 14% fewer than in 2019 and fewer than in 2024. From the OECD.",
+  "description": "Just over half of 53 countries now draw more foreign visitors than before Covid, Saudi Arabia (+67%), Morocco (+53%), Egypt and Japan far more; the United States had 68 million overnight visitors in 2025, 14% fewer than in 2019 and fewer than in 2024. International visitors each year, overnight and same-day, for 53 countries and Belgium's three regions, 2008 to 2025, with arrivals compared with 2019, from the OECD.",
   "status": "structured",
   "version": "2026.12.0",
   "keywords": [
