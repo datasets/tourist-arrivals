@@ -232,6 +232,11 @@
                     "#a3a3a3",
                     "#cbd5e1"
                   ]
+                },
+                "legend": {
+                  "orient": "top",
+                  "direction": "vertical",
+                  "labelLimit": 320
                 }
               },
               "tooltip": [
