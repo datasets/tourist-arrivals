@@ -175,7 +175,7 @@
     {
       "name": "recovery",
       "title": "Just over half of countries drew more foreign visitors than before Covid; the US had 14% fewer in 2025",
-      "description": "International arrivals in 2025 (or 2024 where that is the latest) as a percentage of 2019, by country; 100 = back to the 2019 level. Bars are coloured by the series each country reports: demand surveys count visitors at the border, supply surveys count arrivals at accommodation, so compare countries with care. Chile, Serbia, the UK and Ireland have a break in series since 2019 (see the break_since_2019 column).",
+      "description": "International arrivals in 2025 (or 2024 where that is the latest) as a percentage of 2019, by country; 100 = back to the 2019 level. Bars are coloured by the series each country reports: demand surveys count visitors at the border, supply surveys count arrivals at accommodation, so compare countries with care. Chile, Serbia, the UK and Ireland have a break in series since 2019.",
       "resources": [
         "recovery"
       ],
