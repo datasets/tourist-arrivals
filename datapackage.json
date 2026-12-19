@@ -1,7 +1,7 @@
 {
   "name": "tourist-arrivals",
   "title": "International Tourist Arrivals by Country, 2008-2025",
-  "description": "How many international visitors 56 countries receive each year, overnight and same-day, from 2008 to 2025, and how arrivals compare with 2019, before Covid. Most countries have more than recovered: Saudi Arabia (+67%), Morocco (+53%), Egypt and Japan drew far more visitors in 2025 than in 2019. The United States had 68 million overnight visitors in 2025, 14% fewer than in 2019 and fewer than in 2024. From the OECD.",
+  "description": "How many international visitors 53 countries (and Belgium's three regions) receive each year, overnight and same-day, from 2008 to 2025, and how arrivals compare with 2019, before Covid. Just over half the countries now draw more visitors than in 2019: Saudi Arabia (+67%), Morocco (+53%), Egypt and Japan drew far more visitors in 2025 than in 2019. The United States had 68 million overnight visitors in 2025, 14% fewer than in 2019 and fewer than in 2024. From the OECD.",
   "status": "structured",
   "version": "2026.12.0",
   "keywords": [
@@ -96,6 +96,11 @@
             "name": "latest_pct_of_2019",
             "type": "number",
             "description": "Latest arrivals as a percentage of 2019 (100 = back to 2019)."
+          },
+          {
+            "name": "break_since_2019",
+            "type": "boolean",
+            "description": "True if the OECD flags a break in series between 2020 and the latest year, so the comparison with 2019 is partly a change of method."
           }
         ]
       }
@@ -169,8 +174,8 @@
   "views": [
     {
       "name": "recovery",
-      "title": "Most countries now draw more foreign visitors than before Covid; the US had 14% fewer in 2025",
-      "description": "International arrivals in 2025 (or 2024 where that is the latest) as a percentage of 2019, by country; 100 = back to the 2019 level.",
+      "title": "Just over half of countries drew more foreign visitors than before Covid; the US had 14% fewer in 2025",
+      "description": "International arrivals in 2025 (or 2024 where that is the latest) as a percentage of 2019, by country; 100 = back to the 2019 level. Bars are coloured by the series each country reports: demand surveys count visitors at the border, supply surveys count arrivals at accommodation, so compare countries with care. Chile, Serbia, the UK and Ireland have a break in series since 2019 (see the break_since_2019 column).",
       "resources": [
         "recovery"
       ],
@@ -184,8 +189,8 @@
             "as": "pct"
           },
           {
-            "calculate": "datum.code == 'USA' ? 'United States' : 'Other'",
-            "as": "hl"
+            "calculate": "datum.code == 'USA' ? 'United States' : (datum.source == 'demand' ? (datum.visitor_type == 'overnight' ? 'Overnight visitors, demand survey' : 'All visitors, demand survey') : 'Overnight visitors, accommodation survey')",
+            "as": "Series"
           }
         ],
         "layer": [
@@ -211,19 +216,23 @@
                 }
               },
               "color": {
-                "field": "hl",
+                "field": "Series",
                 "type": "nominal",
+                "title": null,
                 "scale": {
                   "domain": [
                     "United States",
-                    "Other"
+                    "Overnight visitors, demand survey",
+                    "All visitors, demand survey",
+                    "Overnight visitors, accommodation survey"
                   ],
                   "range": [
                     "#b91c1c",
-                    "#94a3b8"
+                    "#64748b",
+                    "#a3a3a3",
+                    "#cbd5e1"
                   ]
-                },
-                "legend": null
+                }
               },
               "tooltip": [
                 {
@@ -238,6 +247,11 @@
                   "title": "% of 2019"
                 },
                 {
+                  "field": "Series",
+                  "type": "nominal",
+                  "title": "Series"
+                },
+                {
                   "field": "latest_year",
                   "type": "nominal",
                   "title": "Year"
@@ -247,6 +261,11 @@
                   "type": "quantitative",
                   "format": ",",
                   "title": "Arrivals"
+                },
+                {
+                  "field": "break_since_2019",
+                  "type": "nominal",
+                  "title": "Break in series"
                 }
               ]
             }

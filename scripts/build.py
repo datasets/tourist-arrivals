@@ -22,7 +22,7 @@ REGIONS = {"BE1", "BE2", "BE3"}
 def main():
     with open(ROOT / "archive" / "oecd-inbound-arrivals.csv", newline="", encoding="utf-8") as f:
         raw = list(csv.DictReader(f))
-    rows, series = [], defaultdict(dict)
+    rows, series, breaks = [], defaultdict(dict), defaultdict(set)
     for r in raw:
         if not r["OBS_VALUE"]:
             continue
@@ -32,6 +32,8 @@ def main():
         rec = [r["Reference area"], r["REF_AREA"], int(r["TIME_PERIOD"]), VISITOR[r["VISITOR_TYPE"]], SOURCE[r["SOURCE"]], int(round(v)), flags]
         rows.append(rec)
         series[(r["REF_AREA"], r["Reference area"], rec[3], rec[4])][rec[2]] = v
+        if "break in series" in flags:
+            breaks[(r["REF_AREA"], rec[3], rec[4])].add(rec[2])
     rows.sort(key=lambda x: (x[0], x[2], x[3], x[4]))
     keys = {(x[1], x[2], x[3], x[4]) for x in rows}
     assert len(keys) == len(rows), "duplicate keys"
@@ -49,14 +51,15 @@ def main():
                 later = [y for y in s if y >= 2024]  # recent figure only, so the comparison is like for like
                 if 2019 in s and later:
                     y = max(later)
-                    rec.append([name, code, vt, src, int(s[2019]), y, int(s[y]), f"{100 * s[y] / s[2019]:.1f}"])
+                    brk = any(2019 < b <= y for b in breaks[(code, vt, src)])
+                    rec.append([name, code, vt, src, int(s[2019]), y, int(s[y]), f"{100 * s[y] / s[2019]:.1f}", brk])
                     break
             else:
                 continue
             break
     with open(ROOT / "data" / "recovery.csv", "w", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
-        w.writerow(["country", "code", "visitor_type", "source", "arrivals_2019", "latest_year", "arrivals_latest", "latest_pct_of_2019"])
+        w.writerow(["country", "code", "visitor_type", "source", "arrivals_2019", "latest_year", "arrivals_latest", "latest_pct_of_2019", "break_since_2019"])
         w.writerows(sorted(rec, key=lambda x: -float(x[7])))
     print(f"{len(rows)} rows, {len(rec)} countries in recovery.csv")
 

@@ -1,18 +1,18 @@
-Foreign visitors have come back to most of the world, but not to the United States. Of 53 countries with recent figures, 30 received more international visitors in 2025 (or 2024) than in 2019, before Covid; Saudi Arabia received 67% more, Morocco 53% and Japan 34%. The US had 68 million overnight visitors in 2025, 14% fewer than in 2019 and 4 million fewer than in 2024. This dataset gives international tourist arrivals in 56 countries each year from 2008 to 2025, with a table comparing each country's latest year with 2019, from the OECD.
+Foreign visitors have come back to most of the world, but not to the United States. Of 53 countries with recent figures, 29 received more international visitors in 2025 (or 2024) than in 2019, before Covid, and Mexico was level; Saudi Arabia received 67% more, Morocco 53% and Japan 34%. The US had 68 million overnight visitors in 2025, 14% fewer than in 2019 and 4 million fewer than in 2024. This dataset gives international tourist arrivals in 53 countries (and Belgium's three regions) each year from 2008 to 2025, with a table comparing each country's latest year with 2019, from the OECD.
 
 ## What stands out
 
-- **The biggest gains were outside Europe and North America**: Saudi Arabia (167% of its 2019 level), Morocco (153%), Egypt (147%), Malta (146%), Colombia (145%) and Japan (134%).
+- **The biggest gains**: Saudi Arabia (167% of its 2019 level), Morocco (153%), Egypt (147%), Malta (146%), Colombia (145%, all visitors) and Japan (134%, all visitors).
 - **Spain had 97 million overnight visitors in 2025**, 16% more than in 2019; Türkiye had 62 million (+21%).
 - **The US, the UK and Canada are still below 2019**: 86%, 88% and 89% of their 2019 numbers in 2025.
-- **Israel had 29% of its 2019 visitors** in 2025, the lowest in the table.
+- **Israel had 29% of its 2019 visitors** in 2025, the lowest in the table. Ireland's 70% partly reflects a change of method; the OECD also flags breaks since 2019 for Chile, Serbia and the UK.
 
 ## Data
 
-- `data/recovery.csv`: for each country with a 2024 or 2025 figure (53), arrivals in 2019 and in the latest year, and the latest as a percentage of 2019.
+- `data/recovery.csv`: for each country with a 2024 or 2025 figure (53), the series used, arrivals in 2019 and in the latest year, the latest as a percentage of 2019, and whether the series has a break since 2019.
 - `data/arrivals.csv`: one row per country, year, visitor type and survey source, 2008 to 2025 (about 2,400 rows), with OECD flags for breaks in series and estimates.
 
-Countries measure arrivals in two ways, and some publish both: demand-side surveys count visitors at the border or by visitor surveys; supply-side surveys count guests arriving at hotels and other accommodation, so a visitor who stays in two places is counted twice and visitors staying with friends are missed. The recovery table uses overnight visitors from demand-side surveys where available, then supply-side, and all visitors (including same-day) for Japan, Korea, Australia and Colombia, which report no overnight series. Figures from different sources are not comparable between countries, only over time within a country. China and other big destinations outside the OECD's coverage are not included.
+Countries measure arrivals in two ways, and some publish both: demand-side surveys count visitors at the border or by visitor surveys; supply-side surveys count guests arriving at hotels and other accommodation, so a visitor who stays in two places is counted twice and visitors staying with friends are missed. The recovery table uses overnight visitors from demand-side surveys where available, then supply-side, and all visitors (including same-day) for Japan, Korea, Australia and Colombia, which report no overnight series. The choice can change a country's result: Italy is at 95% of 2019 on its demand survey but 135% on its accommodation survey, so compare countries with care and check the `source` column; `break_since_2019` marks series with a break in method. A few source values look like placeholders and are kept as published (Peru's same-day visitors show 0 for 2021). China and other big destinations outside the OECD's coverage are not included.
 
 ## Source and licence
 
