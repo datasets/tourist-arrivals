@@ -253,10 +253,10 @@
                   },
                   {
                     "test": "datum.pct < 99.95",
-                    "value": "#cbd0d8"
+                    "value": "#8b93a1"
                   }
                 ],
-                "value": "#64748b"
+                "value": "#334155"
               },
               "tooltip": [
                 {
@@ -284,10 +284,10 @@
             "mark": {
               "type": "text",
               "align": "left",
-              "dx": 5,
+              "dx": 7,
               "fontSize": 12,
               "fontWeight": "bold",
-              "color": "#111827"
+              "color": "#ffffff"
             },
             "encoding": {
               "y": {
@@ -300,8 +300,7 @@
                 }
               },
               "x": {
-                "field": "pct",
-                "type": "quantitative"
+                "datum": 0
               },
               "text": {
                 "field": "lab"
