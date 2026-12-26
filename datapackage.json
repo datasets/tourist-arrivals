@@ -174,8 +174,8 @@
   "views": [
     {
       "name": "biggest-destinations",
-      "title": "Most big destinations now get more foreign visitors than before Covid. The US gets 14% fewer",
-      "description": "Foreign visitors in the latest year as a percentage of 2019, for the 20 countries with the most visitors in this table. The year is 2025, or 2024 for France, Mexico and Thailand. Countries count visitors in different ways, and the UK changed its method after 2019. China isn't in the table.",
+      "title": "Most big destinations now get more overnight visitors from abroad than before Covid. The US gets 14% fewer",
+      "description": "Foreign visitors who stay overnight, in the latest year as a percentage of 2019, for the 20 countries with the most in this table. The year is 2025, or 2024 for France, Mexico and Thailand. Countries count visitors in different ways, and the UK changed its method after 2019. China isn't in the table; Japan and Korea have no overnight figures.",
       "resources": [
         "recovery"
       ],
@@ -189,6 +189,9 @@
           }
         },
         "transform": [
+          {
+            "filter": "datum.visitor_type === 'overnight'"
+          },
           {
             "calculate": "toNumber(datum.latest_pct_of_2019)",
             "as": "pct"
