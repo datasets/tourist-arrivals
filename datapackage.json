@@ -173,6 +173,160 @@
   ],
   "views": [
     {
+      "name": "biggest-destinations",
+      "title": "Most big destinations now get more foreign visitors than before Covid. The US gets 14% fewer",
+      "description": "Foreign visitors in the latest year as a percentage of 2019, for the 20 countries with the most visitors in this table. The year is 2025, or 2024 for France, Mexico and Thailand. Countries count visitors in different ways, and the UK changed its method after 2019. China isn't in the table.",
+      "resources": [
+        "recovery"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 520,
+        "config": {
+          "view": {
+            "stroke": null
+          }
+        },
+        "transform": [
+          {
+            "calculate": "toNumber(datum.latest_pct_of_2019)",
+            "as": "pct"
+          },
+          {
+            "calculate": "toNumber(datum.arrivals_latest)",
+            "as": "n"
+          },
+          {
+            "window": [
+              {
+                "op": "row_number",
+                "as": "rank"
+              }
+            ],
+            "sort": [
+              {
+                "field": "n",
+                "order": "descending"
+              }
+            ]
+          },
+          {
+            "filter": "datum.rank <= 20"
+          },
+          {
+            "calculate": "format(datum.pct, '.0f') + '%'",
+            "as": "lab"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "bar"
+            },
+            "encoding": {
+              "y": {
+                "field": "country",
+                "type": "nominal",
+                "sort": {
+                  "field": "pct",
+                  "op": "max",
+                  "order": "descending"
+                },
+                "axis": {
+                  "title": null,
+                  "labelFontSize": 12,
+                  "ticks": false,
+                  "domain": false
+                }
+              },
+              "x": {
+                "field": "pct",
+                "type": "quantitative",
+                "axis": null
+              },
+              "color": {
+                "condition": [
+                  {
+                    "test": "datum.code === 'USA'",
+                    "value": "#b91c1c"
+                  },
+                  {
+                    "test": "datum.pct < 99.95",
+                    "value": "#cbd0d8"
+                  }
+                ],
+                "value": "#64748b"
+              },
+              "tooltip": [
+                {
+                  "field": "country",
+                  "title": "Country"
+                },
+                {
+                  "field": "lab",
+                  "title": "Share of 2019"
+                },
+                {
+                  "field": "latest_year",
+                  "title": "Year"
+                },
+                {
+                  "field": "n",
+                  "type": "quantitative",
+                  "format": ",",
+                  "title": "Visitors"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 5,
+              "fontSize": 12,
+              "fontWeight": "bold",
+              "color": "#111827"
+            },
+            "encoding": {
+              "y": {
+                "field": "country",
+                "type": "nominal",
+                "sort": {
+                  "field": "pct",
+                  "op": "max",
+                  "order": "descending"
+                }
+              },
+              "x": {
+                "field": "pct",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "lab"
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "rule",
+              "strokeDash": [
+                4,
+                4
+              ],
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "datum": 100
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
       "name": "recovery",
       "title": "Just over half of countries drew more foreign visitors than before Covid; the US had 14% fewer in 2025",
       "description": "International arrivals in 2025 (or 2024 where that is the latest) as a percentage of 2019, by country; 100 = back to the 2019 level. Bars are coloured by the series each country reports: demand surveys count visitors at the border, supply surveys count arrivals at accommodation, so compare countries with care. Chile, Serbia, the UK and Ireland have a break in series since 2019.",
