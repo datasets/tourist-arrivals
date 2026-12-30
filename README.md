@@ -7,6 +7,10 @@ Just over half of 53 countries now draw more foreign visitors than before Covid;
 - **The US, the UK and Canada are still below 2019**: 86%, 88% and 89% of their 2019 numbers in 2025.
 - **Israel had 29% of its 2019 visitors** in 2025, the lowest in the table. Ireland's 70% partly reflects a change of method; the OECD also flags breaks since 2019 for Chile, Serbia and the UK.
 
+## Stories from this data
+
+- [Why is everyone going to Japan?](https://datahub.io/blog/japan-tourism-boom): Japan's tourism boom: foreign visitors went from over 8 million in 2012 to about five times as many in 2025. The cheap yen is the obvious reason.
+
 ## Data
 
 - `data/recovery.csv`: for each country with a 2024 or 2025 figure (53), the series used, arrivals in 2019 and in the latest year, the latest as a percentage of 2019, and whether the series has a break since 2019.
